@@ -59,7 +59,7 @@ async def generate_assets(
     request: ImageGenRequest,
     image_repo: ImageAssetRepository = Depends(get_image_asset_repository)
 ):
-    pass
+    raise HTTPException(status_code=501, detail="Asset generation from scenario is disabled due to AI Agent removal. Not Implemented.")
 
 @router.get("/scenario/{scenario_id}/images", response_model=List[ImageAsset])
 async def get_scenario_images(

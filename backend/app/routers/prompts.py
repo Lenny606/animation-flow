@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
+from typing import Optional
 from app.services.prompt_service import PromptService, get_prompt_service
 
 router = APIRouter()
@@ -9,9 +10,9 @@ class PromptPayload(BaseModel):
     song_text: str
     style: str
     image_count: int = 4
-    feedback: str = None
-    scene_index: int = None
-    current_prompts: list[dict] = None
+    feedback: Optional[str] = None
+    scene_index: Optional[int] = None
+    current_prompts: Optional[list[dict]] = None
 
 @router.post("/generate-prompt")
 async def generate_prompt(

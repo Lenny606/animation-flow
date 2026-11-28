@@ -49,9 +49,11 @@ const ImageGeneration = () => {
             if (!response.ok) throw new Error('Failed to generate image');
             
             const data = await response.json();
-            const newUrls = { ...imageUrls, [idx]: data.image_url };
-            setImageUrls(newUrls);
-            localStorage.setItem('generatedImages', JSON.stringify(newUrls));
+            setImageUrls(prev => {
+                const newUrls = { ...prev, [idx]: data.image_url };
+                localStorage.setItem('generatedImages', JSON.stringify(newUrls));
+                return newUrls;
+            });
         } catch (error) {
             console.error('Error generating image:', error);
         } finally {
@@ -59,7 +61,7 @@ const ImageGeneration = () => {
         }
     };
 
-    if (!parsedData) {
+    if (!parsedData || !Array.isArray(parsedData.image_prompts)) {
         return (
             <div style={styles.container}>
                 <div style={styles.content}>

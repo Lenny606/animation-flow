@@ -49,7 +49,11 @@ async def login(
         secure=settings.COOKIE_SECURE,
     )
     
-    return {"access_token": access_token, "token_type": "bearer", "user": user}
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": user.model_dump(mode="json", by_alias=True, exclude={"hashed_password"}),
+    }
 
 @router.post("/token", summary="Token exchange (OAuth2)", description="Authenticates a user and returns an access token. Used by OAuth2 compatible clients.")
 async def login_for_access_token(

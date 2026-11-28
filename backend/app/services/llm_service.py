@@ -8,7 +8,8 @@ def get_llm():
     """
     Initialize and return the Google Gemini LLM.
     """
-    if not settings.GOOGLE_API_KEY:
+    api_key = settings.GOOGLE_API_KEY or settings.GEMINI_API_KEY
+    if not api_key:
         logger.error("GOOGLE_API_KEY is not set.")
         raise ValueError("GOOGLE_API_KEY is not set. Gemini LLM cannot be initialized.")
     

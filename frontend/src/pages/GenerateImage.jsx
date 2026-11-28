@@ -57,7 +57,7 @@ const GenerateImage = () => {
         if (selection.song) {
             setFormData(prev => ({
                 ...prev,
-                topic: `${selection.song.title}: ${selection.song.text.substring(0, 200)}`
+                topic: `${selection.song.title}: ${(selection.song.text || '').substring(0, 200)}`
             }));
         }
     }, [selection.song]);

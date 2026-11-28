@@ -124,6 +124,8 @@ const PromptGeneration = () => {
     };
 
     const handleRegenerateScene = async (sceneIdx, feedback, currentPrompts) => {
+        if (!selection.song) return;
+
         setIsGenerating(true);
         try {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/prompts/generate-prompt`, {
@@ -229,7 +231,7 @@ const PromptGeneration = () => {
                             <div style={styles.resultContainer}>
                                 <div style={styles.resultHeader}>
                                     <div>
-                                        <h3 style={styles.resultMainTitle}>{parsedData.title || selection.song.title}</h3>
+                                        <h3 style={styles.resultMainTitle}>{parsedData.title || selection.song?.title}</h3>
                                         <p style={styles.resultSubtitle}>Visual Style: <span style={styles.styleBadge}>{parsedData.style || selection.style}</span></p>
                                     </div>
                                     <button 

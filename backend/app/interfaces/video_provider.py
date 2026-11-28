@@ -59,7 +59,7 @@ class VideoProviderFactory:
         if provider_name == "mock":
             return MockVideoProvider()
         elif provider_name == "runway":
-            api_key = self.settings.RUNWAY_API_KEY or os.getenv("RUNWAY_API_KEY") # Example
+            api_key = getattr(self.settings, "RUNWAY_API_KEY", None) or os.getenv("RUNWAY_API_KEY") # Example
             return RunwayVideoProvider(api_key)
         
         return MockVideoProvider() # Default to mock
