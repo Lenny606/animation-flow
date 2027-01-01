@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 from typing import Optional, Union, Annotated
-from jose import jwt, JWTError
+import jwt
+from jwt import PyJWTError
 import bcrypt
 from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import OAuth2PasswordBearer
@@ -71,7 +72,7 @@ async def get_current_user(
         email: str = payload.get("sub")
         if email is None:
             raise UnauthorizedException(detail="Could not validate credentials")
-    except JWTError:
+    except PyJWTError:
         raise UnauthorizedException(detail="Could not validate credentials")
         
     user = await user_repo.get_by_email(email)

@@ -1,7 +1,8 @@
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from starlette.requests import Request
-from jose import jwt, JWTError
+import jwt
+from jwt import PyJWTError
 from typing import Callable, Optional
 from contextvars import ContextVar
 from app.core.config import get_settings
@@ -27,7 +28,7 @@ def user_id_key_func(request: Request) -> str:
             email: str = payload.get("sub")
             if email:
                 return email
-        except (JWTError, AttributeError):
+        except (PyJWTError, AttributeError):
             pass
     
     return get_remote_address(request)
@@ -52,7 +53,7 @@ def get_role_limit(
             try:
                 payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
                 role = payload.get("role", UserRole.FREE)
-            except (JWTError, AttributeError):
+            except (PyJWTError, AttributeError):
                 pass
 
         if role == UserRole.ADMIN:
